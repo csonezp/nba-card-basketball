@@ -165,9 +165,6 @@
     border: 0.72mm solid #10b981;
   }
 
-  body.highlight-starter .card:not(.is-starter) { opacity: 0.32; filter: grayscale(0.5); }
-  body.highlight-starter .card.is-starter { outline: 1.2mm solid #facc15; outline-offset: 0.4mm; }
-
   /* 全画幅真实球星卡底图（铺满整张卡牌 100% 空间，禁用 CSS filter 保证 PDF 无损直嵌体积轻巧） */
   .card-art {
     position: absolute;
@@ -305,7 +302,6 @@
     color: #1c1917;
     line-height: 1.15;
   }
-  .starter-chip.ext  { background: rgba(56, 189, 248, 0.92); color: #082f49; }
   .starter-chip.goat { background: linear-gradient(135deg, #fef08a, #f59e0b); color: #1c1002; }
 
   /* 底部：三国杀式透明背景说明文字区（无白底色块，柔和烟墨渐变透出球星卡质感） */
@@ -551,12 +547,11 @@
       <button class="btn" id="btnModeFrontOnly" onclick="setBackMode('none')">仅打印卡面 (4页)</button>
       <button class="btn" id="btnModeSingle" onclick="setBackMode('tail')">卡面 + 1页卡背 (5页)</button>
       <button class="btn active" id="btnCut" onclick="toggleCutGuides()">裁切线: 开</button>
-      <button class="btn" id="btnStarter" onclick="toggleStarterHighlight()">标出备选标准6卡</button>
       <button class="btn primary" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
     </div>
   </div>
   <div class="toolbar-tip">
-    <span>🏆 主赛制：<strong>4 队循环（常规进球均记1分，5分胜）· 每队 1000万 猜拳蛇形选秀 · 30张孤品（总池 6850万）· 零反制畅快开打</strong>。</span>
+    <span>🏆 赛制：<strong>4 队循环（常规进球均记1分，5分胜）· 每队 1000万 猜拳蛇形选秀 · 30张孤品（总池 6850万）· 零反制畅快开打</strong>。</span>
     <span>🖨️ 双面打印：选全部 8 页，<strong>A4 纵向 · 每面 1 页 · 长边翻转 · 实际大小 100%</strong>。从网页打印时边距设为无，并勾选背景图形。</span>
   </div>
 </div>
@@ -582,18 +577,15 @@ const RARITY_LABEL = { ur: "★ UR ★", ssr: "★★★ SSR", sr: "★★ SR", 
 let backMode = "duplex";
 
 function renderCardHTML(c) {
-  const starterClass = c.starter === "std" ? "is-starter" : "";
   const starterChip =
-    c.starter === "goat" ? `<span class="starter-chip goat">唯一真神</span>` :
-    c.starter === "std"  ? `<span class="starter-chip">标准6卡</span>` :
-    c.starter === "ext"  ? `<span class="starter-chip ext">进阶8卡</span>` : "";
+    c.starter === "goat" ? `<span class="starter-chip goat">唯一真神</span>` : "";
   const nameCls = c.name.length >= 7 ? "sgs-name long" : "sgs-name";
   const nameHTML = c.name.replace(/([A-Za-z]{2,})/g, '<span class="tcy">$1</span>');
   const timingClean = c.timing.replace(/^[^\p{L}\p{N}]+/u, "");
 
   return `
     <div class="card-slot" id="card-${c.id}" tabindex="-1" role="group" aria-label="#${c.id} ${c.name}">
-      <div class="card ${c.rarity} ${starterClass}">
+      <div class="card ${c.rarity}">
         <img class="card-art" src="${c.img}" alt="${c.name}" style="object-position:${c.pos || 'center center'};" />
         <div class="card-inner-frame"></div>
 
@@ -763,12 +755,6 @@ function toggleCutGuides() {
   const btn = document.getElementById("btnCut");
   btn.classList.toggle("active", on);
   btn.textContent = on ? "裁切线: 开" : "裁切线: 关";
-}
-function toggleStarterHighlight() {
-  const on = document.body.classList.toggle("highlight-starter");
-  const btn = document.getElementById("btnStarter");
-  btn.classList.toggle("active", on);
-  btn.textContent = on ? "标出备选标准6卡: 开" : "标出备选标准6卡";
 }
 
 renderAll();

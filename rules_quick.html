@@ -105,7 +105,7 @@
   .fmt-label { font-size: 6.6pt; color: var(--muted); font-weight: 700; }
   .fmt-val { font-size: 8.1pt; font-weight: 800; color: var(--ink); margin-top: 0.5mm; line-height: 1.25; }
 
-  .modes-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 2.3mm; }
+  .modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.3mm; }
   .mode-card { border-radius: 2.3mm; padding: 2.3mm 2.8mm; border: 0.45pt solid var(--border); background: #ffffff; }
   .mode-card.m-main { border: 0.7pt solid #2563eb; border-top: 1.2mm solid #1d4ed8; background: #eff6ff; }
   .mode-card.m-b    { border-top: 1mm solid #d97706; background: #fffbeb; }
@@ -232,40 +232,38 @@
 
   <section id="draft">
     <div class="sec-title">
-      <span class="sec-num">2</span> 赛前选牌模式（主推 1000万 猜拳选秀 · 保留 2 套备选）
-      <span class="sec-note">全套共 30 张孤品，每张全场仅限使用 1 次！</span>
+      <span class="sec-num">2</span> 赛前选牌规则（1000万 猜拳蛇形选秀）
+      <span class="sec-note">全套共 30 张孤品，挑走即独占，每张全场仅限使用 1 次！</span>
     </div>
     <div class="modes-grid">
       <div class="mode-card m-main">
         <div class="mode-head">
-          <h3>👑 主推：1000万 猜拳蛇形选秀</h3>
-          <span class="mode-tag">最推荐</span>
+          <h3>① 公开摊牌 · 猜拳定序</h3>
+          <span class="mode-tag">预算 1000万</span>
         </div>
         <div class="mode-body">
-          • 全套 30 张卡摊开，每队预算严格 <b>1000万</b>（身价 100~500万）。<br>
-          • 赛前 4 队<b>猜拳定 1–2–3–4 顺位</b>，按<b>蛇形选秀（1→2→3→4 → 4→3→2→1…）</b>轮流挑卡，各挑 4~6 张。<br>
-          • 剩余预算买不起任何牌或主动放弃即结束选秀；落选卡牌封存。
+          • 30 张正式卡<b>正面全部摊开</b>（身价 100~500万，总池 6850万）。<br>
+          • 每队预算严格 <b>1000万</b>，4 队赛前<b>猜拳决出 1–2–3–4 号选秀签位</b>。
         </div>
       </div>
       <div class="mode-card m-b">
         <div class="mode-head">
-          <h3>备选 B · 盲盒手气版</h3>
-          <span class="mode-tag">抽签</span>
+          <h3>② 蛇形顺位 · 轮流挑卡</h3>
+          <span class="mode-tag">公平选秀</span>
         </div>
         <div class="mode-body">
-          按级别分三堆盲抽：<br>
-          • 每队抽 <b>1 顶级(UR/SSR) + 2 SR + 2 R</b>（5张）。<br>
-          • <b>真神平衡</b>：抽中唯一 <b>UR 乔丹(500万)</b> 的队须少抽 1 张 R 卡。
+          • 按<b>蛇形顺序</b>每轮各挑 1 张：<b>第 1 轮 1→2→3→4</b>，<b>第 2 轮 4→3→2→1</b>，依此往返。<br>
+          • 4 号签背靠背连选不吃亏，每队通常挑出 <b>4~6 张</b>卡牌。
         </div>
       </div>
       <div class="mode-card m-c">
         <div class="mode-head">
-          <h3>备选 C · 标准卡组版</h3>
-          <span class="mode-tag">镜像</span>
+          <h3>③ 预算配平 · 落选封存</h3>
+          <span class="mode-tag">孤品一次</span>
         </div>
         <div class="mode-body">
-          每队发相同的 <b>6 张核心牌</b>（需多印 3 套，卡面带「标准6卡」黄标）：<br>
-          <b>肖华、克劳福德、库里、弗拉格、砍鲨、姚明</b>。
+          • 剩款买不起场上任何牌或主动放弃即结束选秀；<b>落选的 10~12 张卡封存不用</b>。<br>
+          • 手牌全场<b>用完即永久作废</b>，不补牌、不回收。
         </div>
       </div>
     </div>
@@ -361,7 +359,7 @@
           <div class="r-row"><span class="r-num">#12</span><span class="r-price">200万</span><span class="r-name">哈登：</span><span class="r-brief">体毛哨一碰罚2球，中1即+1分</span></div>
           <div class="r-row"><span class="r-num">#13</span><span class="r-price">200万</span><span class="r-name">克莱：</span><span class="r-brief">指定1人禁运球接球干拔记2分</span></div>
           <div class="r-row"><span class="r-num">#25</span><span class="r-price">200万</span><span class="r-name">吉诺比利：</span><span class="r-brief">多派1名替补打5打4（或4打3）</span></div>
-          <div class="r-row"><span class="r-num">#21</span><span class="r-price">200万</span><span class="r-name">威少：</span><span class="r-brief">首传必须给指定人且5秒禁传出手</span></div>
+          <div class="r-row"><span class="r-num">#21</span><span class="r-price">200万</span><span class="r-name">威少：</span><span class="r-brief">点名对方1人接发/首传5秒单干禁传</span></div>
         </div>
       </div>
 

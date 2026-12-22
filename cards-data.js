@@ -3,7 +3,7 @@ const CARDS = [
   // 一、联盟权力与裁判组 (01-04)
   {
     id: "01", name: "亚当·肖华", sub: "联盟意志", rarity: "ssr", salary: "400万", jersey: "CEO",
-    faction: "联盟裁判", dur: "即时生效", timing: "⏱ 死球发动", timingClass: "timing-dead", starter: "std",
+    faction: "联盟裁判", dur: "即时生效", timing: "⏱ 死球发动", timingClass: "timing-dead",
     img: "card_art/card_01.jpg", pos: "center center",
     effect: `亮出此牌，裁判直接为己方队伍 <span class="hl-red">+1 分</span>（不消耗己方进攻球权）。`,
     limit: `⚠ 4:4 及己方已达赛点（4分）时禁用。`,
@@ -11,7 +11,7 @@ const CARDS = [
   },
   {
     id: "02", name: "乔伊·克劳福德", sub: "笑就驱逐", rarity: "ssr", salary: "400万", jersey: "REF",
-    faction: "联盟裁判", dur: "整局生效", timing: "⏱ 局前亮牌", timingClass: "timing-pre", starter: "std",
+    faction: "联盟裁判", dur: "整局生效", timing: "⏱ 局前亮牌", timingClass: "timing-pre",
     img: "card_art/card_02.jpg", pos: "center center",
     effect: `指定对方 <b>1 名球员</b>本局禁赛离场（强制换替补）。<b>无替补时</b>：该球员留场进入“幽灵模式”，本局<b>禁止投篮与得分</b>（仅可传防）。`,
     quote: "“坐板凳席还敢偷笑？给我出去！”"
@@ -44,7 +44,7 @@ const CARDS = [
   },
   {
     id: "06", name: "斯蒂芬·库里", sub: "日天模式", rarity: "ssr", salary: "350万", jersey: "#30",
-    faction: "进攻核武", dur: "连庄窗口", timing: "🏀 己方进攻发球前", timingClass: "timing-offense", starter: "std",
+    faction: "进攻核武", dur: "连庄窗口", timing: "🏀 己方进攻发球前", timingClass: "timing-offense",
     img: "card_art/card_06.jpg", pos: "center center",
     effect: `本回合己方在<b>标准三分线外</b>出手：只要命中，<b>直接记 <span class="hl-red">2 分</span> 且立刻保留球权</b>（连庄再攻 1 回合）；<b>若第一次三分打铁</b>，可退回三分线<b>免费重投 1 次三分</b>！`,
     limit: `最多 2 次三分尝试，投进后连庄的下回合按常规 1 分计。`, limitStyle: "tip-mode",
@@ -84,7 +84,7 @@ const CARDS = [
   },
   {
     id: "11", name: "凯文·杜兰特", sub: "无解干拔", rarity: "sr", salary: "250万", jersey: "#35",
-    faction: "进攻核武", dur: "单回合", timing: "🏀 己方进攻发球前", timingClass: "timing-offense", starter: "ext",
+    faction: "进攻核武", dur: "单回合", timing: "🏀 己方进攻发球前", timingClass: "timing-offense",
     img: "card_art/card_11.jpg", pos: "center center",
     effect: `指定己方 1 人本回合<b>仅限在三秒区外跳投</b>（不可突破上篮），对方防守人<b>禁止起跳封盖</b>（仅可原地伸手干扰视线），命中<b>直接记 <span class="hl-red">2 分</span></b>！`,
     limit: `防守方违例起跳干扰则直接判干扰球记 2 分。`, limitStyle: "tip-mode",
@@ -118,7 +118,7 @@ const CARDS = [
   // 三、防守大师与整活干扰 (15-22)
   {
     id: "15", name: "库珀·弗拉格", sub: "攻防一体", rarity: "sr", salary: "250万", jersey: "#32",
-    faction: "攻防双向", dur: "一防一攻", timing: "🛡️ 对方进攻发球前", timingClass: "timing-defense", starter: "std",
+    faction: "攻防双向", dur: "一防一攻", timing: "🛡️ 对方进攻发球前", timingClass: "timing-defense",
     img: "card_art/card_15.jpg", pos: "center center",
     effect: `<b>① 防端锁王牌</b>：点名对方 1 名核心得分手，本回合<b>禁止他出手得分</b>（仅可传球，违例换球权）。<br><b>② 攻端打反击</b>：只要己方成功防下这一回合，紧接着的己方进攻回合<b>全位置任意打进直接记 <span class="hl-red">2 分</span></b>！`,
     limit: `若防端让对手打进，则下回合不触发 2 分反击加成。`, limitStyle: "tip-mode",
@@ -126,7 +126,7 @@ const CARDS = [
   },
   {
     id: "16", name: "沙奎尔·奥尼尔", sub: "砍鲨战术", rarity: "r", salary: "150万", jersey: "#34",
-    faction: "防守干扰", dur: "单回合", timing: "🛡️ 对方进攻发球前", timingClass: "timing-defense", starter: "std",
+    faction: "防守干扰", dur: "单回合", timing: "🛡️ 对方进攻发球前", timingClass: "timing-defense",
     img: "card_art/card_16.jpg", pos: "center center",
     effect: `跳过本回合对抗！直接<b>点名对方任意 1 名球员</b>（专挑罚球最铁的！）站上罚球线<b>罚 1 球</b>：罚进对方 +1 分结束回合；<b>罚丢直接算失误换球权</b>！`,
     limit: `若对方先亮过进攻卡，需把对方进攻卡退回手牌不浪费。`, limitStyle: "tip-mode",
@@ -168,8 +168,8 @@ const CARDS = [
     id: "21", name: "拉塞尔·威斯布鲁克", sub: "激情上头", rarity: "sr", salary: "200万", jersey: "#0",
     faction: "防守干扰", dur: "单回合", timing: "🛡️ 对方进攻发球前", timingClass: "timing-defense",
     img: "card_art/card_21.jpg", pos: "center center",
-    effect: `点名对方 1 名球员，对方发球后<b>第一传必须交给他</b>，且他接球后 <b>5 秒内必须自己完成出手</b>（禁止再传球给队友！违例或超时直接换球权）。`,
-    limit: `裁判大声倒数 5 秒，专点对面手感冰凉或弱持球手。`, limitStyle: "tip-mode",
+    effect: `指定对方 1 人<b>强制单干</b>：由他直接接发或队友<b>第一传交给他</b>，持球 <b>5 秒内必须自己出手且禁传球</b>（传球或超时换球权）。`,
+    limit: `仍是对方进攻，投进算正常得分！裁判倒数 5 秒，专点对面弱手。`, limitStyle: "tip-mode",
     quote: "“别传了，把球给我，我要自己干！”"
   },
   {
@@ -200,7 +200,7 @@ const CARDS = [
   },
   {
     id: "25", name: "马努·吉诺比利", sub: "最佳第六人", rarity: "sr", salary: "200万", jersey: "#20",
-    faction: "名帅奇兵", dur: "单回合", timing: "🏀 己方进攻发球前", timingClass: "timing-offense", starter: "ext",
+    faction: "名帅奇兵", dur: "单回合", timing: "🏀 己方进攻发球前", timingClass: "timing-offense",
     img: "card_art/card_25.jpg", pos: "center center",
     effect: `本回合己方可以<b>额外多派 1 名替补上场</b>打多打少（4v4 变 <span class="hl-red">5打4</span>，3v3 变 <span class="hl-red">4打3</span>）！<b>若己方无替补</b>，则改为对方自选 1 人本回合暂离球场。`,
     limit: `本回合结束（进球或丢球）后，多上的人员立刻下场。`, limitStyle: "tip-mode",
@@ -224,7 +224,7 @@ const CARDS = [
   },
   {
     id: "28", name: "姚明", sub: "移动长城", rarity: "r", salary: "100万", jersey: "#11",
-    faction: "名帅奇兵", dur: "单回合", timing: "🏀 己方进攻发球前", timingClass: "timing-offense", starter: "std",
+    faction: "名帅奇兵", dur: "单回合", timing: "🏀 己方进攻发球前", timingClass: "timing-offense",
     img: "card_art/card_28.jpg", pos: "center center",
     effect: `指定己方 1 名球员化身“禁区大塔”：本回合他在<b>三秒区内接球后全程禁止起跳</b>（原地勾手、擦板、颠投），只要双脚不离地把球打进，<b>直接记 <span class="hl-red">2 分</span></b>！`,
     limit: `脚离地起跳即失去加分（按普通 1 分计）；裁判一眼可判！`, limitStyle: "tip-mode",
