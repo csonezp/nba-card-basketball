@@ -429,7 +429,7 @@
     letter-spacing: 0.3px;
   }
 
-  /* 唯一 UR 专属炫彩折射卡面（方案 C：球星卡七彩折光外框 + 45° 斜切 UR 角带 + 双翼神权横幅） */
+  /* 唯一 UR 专属炫彩折射卡面（球星卡七彩折光外框 + 45° 斜切 UR 角带 + 黑金六冠 Art-Deco 铭牌） */
   .card.ur-holo {
     border: none;
     outline: none;
@@ -442,13 +442,14 @@
     border-radius: 2.35mm;
     position: relative;
     overflow: hidden;
-    background: #0b0d14;
+    background: #090a10;
   }
   .ur-holo .card-inner-frame {
-    inset: 0.85mm;
+    inset: 0.9mm;
     border-radius: 1.75mm;
-    border-color: rgba(255, 255, 255, 0.52);
+    border: 0.35pt solid rgba(254, 240, 138, 0.62);
   }
+
   .ur-ribbon {
     position: absolute;
     top: 3.1mm;
@@ -457,9 +458,9 @@
     transform: rotate(-42deg);
     z-index: 7;
     text-align: center;
-    background: linear-gradient(90deg, #dc2626 0%, #facc15 50%, #a855f7 100%);
-    border-top: 0.35pt solid #ffffff;
-    border-bottom: 0.35pt solid #ffffff;
+    background: linear-gradient(90deg, #dc2626 0%, #fde047 50%, #a855f7 100%);
+    border-top: 0.35pt solid rgba(255, 255, 255, 0.9);
+    border-bottom: 0.35pt solid rgba(255, 255, 255, 0.9);
     padding: 0.55mm 0;
     font-family: var(--font-num);
     font-size: 7.4pt;
@@ -470,71 +471,109 @@
   }
   .ur-holo .sgs-vert-wrap {
     top: 13.8mm;
-    left: 1.6mm;
-    background: linear-gradient(180deg, rgba(16, 10, 28, 0.78) 0%, rgba(16, 10, 28, 0.55) 80%, rgba(16, 10, 28, 0) 100%);
+    left: 1.7mm;
+    border-left: 0.45mm solid #facc15;
+    border-radius: 0 1.2mm 1.2mm 0;
+    background: linear-gradient(180deg, rgba(10, 10, 18, 0.80) 0%, rgba(10, 10, 18, 0.56) 82%, rgba(10, 10, 18, 0) 100%);
   }
-  .ur-holo .sgs-faction { color: #f0abfc; }
-  .ur-holo .sgs-top-right { top: 1.5mm; right: 1.5mm; gap: 0.8mm; }
+  .ur-holo .sgs-faction { color: #fde047; }
+  .ur-holo .sgs-top-right { top: 1.6mm; right: 1.6mm; gap: 0.75mm; }
   .ur-holo .salary-seal {
-    padding: 0.55mm 1.7mm;
-    background: rgba(15, 10, 28, 0.85);
-    border: 0.4mm solid #facc15;
+    padding: 0.55mm 1.75mm;
+    background: rgba(11, 10, 18, 0.86);
+    border: 0.4mm solid #fde047;
   }
-  .ur-holo .salary-val { font-size: 8pt; color: #fef08a; }
-  .ur-holo .card-num { color: #e9d5ff; }
+  .ur-holo .salary-val { font-size: 8.1pt; color: #fef08a; }
+  .ur-holo .card-num { color: rgba(254, 240, 138, 0.74); }
   .ur-goat-pill {
-    background: linear-gradient(90deg, #f43f5e, #f59e0b, #a855f7);
-    color: #ffffff;
-    font-size: 5.3pt;
+    background: linear-gradient(135deg, #1d1507 0%, #0d0c14 100%);
+    border: 0.32pt solid #facc15;
+    color: #fef08a;
+    font-family: var(--font-num);
+    font-size: 5.1pt;
     font-weight: 900;
-    padding: 0.35mm 1.4mm;
-    border-radius: 999px;
+    letter-spacing: 0.35px;
+    padding: 0.32mm 1.45mm;
+    border-radius: 0.8mm;
     line-height: 1.15;
   }
   .ur-holo .sgs-skill-panel {
-    padding: 4.2mm 2mm 1.6mm;
-    gap: 0.75mm;
+    padding: 4.5mm 2.1mm 1.6mm;
+    gap: 0.78mm;
     background: linear-gradient(
       180deg,
-      rgba(12, 8, 22, 0) 0%,
-      rgba(12, 8, 22, 0.56) 16%,
-      rgba(12, 8, 22, 0.78) 48%,
-      rgba(8, 6, 16, 0.90) 100%
+      rgba(9, 9, 15, 0) 0%,
+      rgba(9, 9, 15, 0.58) 17%,
+      rgba(9, 9, 15, 0.80) 48%,
+      rgba(7, 7, 12, 0.92) 100%
     );
   }
-  .ur-wing-bar {
+  /* Art-Deco 六冠通栏分隔线 + 切角黑金铭牌（无卡通翅膀，纯矢量珍藏卡质感） */
+  .ur-plaque-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.1mm;
+    gap: 1mm;
   }
-  .ur-wing-bar svg { width: 7.5mm; height: 3.4mm; flex-shrink: 0; display: block; }
-  .ur-wing-title {
-    background: linear-gradient(90deg, #fef08a, #f59e0b, #fb7185);
-    color: #160c02;
+  .ur-orn-side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.75mm;
+    min-width: 0;
+  }
+  .ur-orn-side.right { flex-direction: row-reverse; }
+  .ur-orn-line {
+    flex: 1;
+    height: 0.35mm;
+    background: linear-gradient(90deg, rgba(250, 204, 21, 0) 0%, #facc15 100%);
+  }
+  .ur-orn-side.right .ur-orn-line {
+    background: linear-gradient(270deg, rgba(250, 204, 21, 0) 0%, #facc15 100%);
+  }
+  .ur-orn-stars {
+    font-size: 4.5pt;
+    line-height: 1;
+    letter-spacing: 0.25px;
+    color: #fde047;
+    flex-shrink: 0;
+  }
+  .ur-plaque {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85mm;
+    padding: 0.42mm 2.1mm;
+    background: linear-gradient(135deg, #271b07 0%, #0e0d16 55%, #2b0d14 100%);
+    border: 0.38mm solid #fde047;
+    border-radius: 0.7mm;
     font-size: 6pt;
-    font-weight: 900;
-    padding: 0.32mm 1.6mm;
-    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: 0.25px;
+    color: #fef08a;
     white-space: nowrap;
     line-height: 1.15;
   }
+  .ur-plaque svg { width: 2.3mm; height: 2.3mm; flex-shrink: 0; display: block; }
   .ur-timing-row {
     display: flex;
     justify-content: center;
   }
   .ur-timing-pill {
-    background: rgba(126, 34, 206, 0.52);
-    border: 0.28pt solid rgba(250, 204, 21, 0.7);
+    background: rgba(153, 27, 27, 0.52);
+    border: 0.28pt solid rgba(254, 240, 138, 0.62);
     color: #fef9c3;
-    font-size: 5pt;
+    font-size: 4.95pt;
     font-weight: 800;
-    padding: 0.22mm 1.5mm;
-    border-radius: 999px;
+    letter-spacing: 0.2px;
+    padding: 0.22mm 1.55mm;
+    border-radius: 0.8mm;
     line-height: 1.15;
   }
   .ur-holo .sgs-effect { font-size: 6.35pt; line-height: 1.34; }
-  .ur-holo .sgs-limit.ur-mode { background: rgba(113, 63, 18, 0.52); }
+  .ur-holo .sgs-limit.ur-mode { background: rgba(113, 63, 18, 0.52); border-left-color: #fde047; }
+  .ur-holo .sgs-foot { border-top-color: rgba(254, 240, 138, 0.28); }
+  .ur-holo .sgs-jersey { color: #fde047; }
 
   /* DIY 空白手写定制卡（沿用全画幅三国杀骨架） */
   .diy-bg {
@@ -689,7 +728,7 @@ const DIY_CARDS = [
 ];
 
 const RARITY_LABEL = { ur: "★ UR ★", ssr: "★★★ SSR", sr: "★★ SR", r: "★ R" };
-const UR_WING_SVG = `<svg viewBox="0 0 36 16" aria-hidden="true"><path d="M35 8 L10 3 L16 7 L4 8 L16 11 L11 14 L35 10 Z" fill="#fde047"/></svg>`;
+const UR_DIAMOND_SVG = `<svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="6,0.5 11.5,6 6,11.5 0.5,6" fill="#fde047"/></svg>`;
 let backMode = "duplex";
 
 function renderCardHTML(c) {
@@ -722,10 +761,10 @@ function renderCardHTML(c) {
             </div>
 
             <div class="sgs-skill-panel">
-              <div class="ur-wing-bar">
-                ${UR_WING_SVG}
-                <span class="ur-wing-title">👑 ${c.sub}</span>
-                <span style="transform:scaleX(-1); display:inline-flex;">${UR_WING_SVG}</span>
+              <div class="ur-plaque-row">
+                <span class="ur-orn-side left"><span class="ur-orn-line"></span><span class="ur-orn-stars">★★★</span></span>
+                <span class="ur-plaque">${UR_DIAMOND_SVG}<span>${c.sub}</span>${UR_DIAMOND_SVG}</span>
+                <span class="ur-orn-side right"><span class="ur-orn-line"></span><span class="ur-orn-stars">★★★</span></span>
               </div>
               <div class="ur-timing-row">
                 <span class="ur-timing-pill">${timingClean} · ${c.dur}</span>
@@ -734,7 +773,7 @@ function renderCardHTML(c) {
               ${c.limit ? `<div class="sgs-limit ${c.limitStyle || ''}">${c.limit}</div>` : ''}
               <div class="sgs-foot">
                 <span class="sgs-quote">${c.quote}</span>
-                <span class="sgs-jersey">${c.jersey}</span>
+                <span class="sgs-jersey">GOAT ${c.jersey}</span>
               </div>
             </div>
           </div>
