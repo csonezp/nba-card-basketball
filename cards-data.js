@@ -240,10 +240,10 @@ const CARDS = [
   },
   {
     id: "30", name: "扬尼斯·阿德托昆博", sub: "希腊怪兽", rarity: "ssr", salary: "300万", jersey: "#34",
-    faction: "进攻核武", dur: "连庄窗口", timing: "🏀 己方进攻发球前", timingClass: "timing-offense",
+    faction: "攻防双向", dur: "连防2回合", timing: "🛡️ 对方进攻发球前", timingClass: "timing-defense",
     img: "card_art/card_30.jpg", pos: "center center",
-    effect: `指定己方 1 人化身“希腊怪兽”：本回合<b>除主防他的 1 名对手外，对方其余球员禁止踏入三秒区协防</b>（踩线协防即判违例记 2 分）；只要他亲自在<b>三秒区内打进</b>，<b>直接记 <span class="hl-red">2 分</span> 且立刻保留球权</b>！`,
-    limit: `一星四射清空禁区！连庄的下回合按常规 1 分计。`, limitStyle: "tip-mode",
-    quote: "“不包夹防不住，包夹就踩线——禁区我说了算！”"
+    effect: `接下来<b>连续 2 次防守回合</b>，只要己方抢到防守篮板或抢断夺回球权，<b>无需退回三分线清球</b>，可直接原地反击上篮或补篮——<b>直接打进记 <span class="hl-red">2 分</span></b>！`,
+    limit: `退出三分线则恢复常规 1 分进攻；对手打进则不触发。`, limitStyle: "tip-mode",
+    quote: "“摘板不用出线，原地直接一条龙暴扣！”"
   }
 ];
