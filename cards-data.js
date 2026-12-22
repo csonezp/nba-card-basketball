@@ -1,4 +1,4 @@
-// V3.3：30 张正式卡，常规进球 1 分；总身价 6850 万。
+// V3.3：30 张正式卡，常规进球 1 分；总身价 7000 万。
 const CARDS = [
   // 一、联盟权力与裁判组 (01-04)
   {
@@ -6,7 +6,7 @@ const CARDS = [
     faction: "联盟裁判", dur: "即时生效", timing: "⏱ 死球发动", timingClass: "timing-dead",
     img: "card_art/card_01.jpg", pos: "center center",
     effect: `亮出此牌，裁判直接为己方队伍 <span class="hl-red">+1 分</span>（不消耗己方进攻球权）。`,
-    limit: `⚠ 4:4 及己方已达赛点（4分）时禁用。`,
+    limit: `⚠ 己方 ≥3 分时禁用（仅限己方 0/1/2 分时发动）。`,
     quote: "“为了收视率，这轮必须打满。”"
   },
   {
@@ -183,7 +183,7 @@ const CARDS = [
 
   // 四、名帅战术与奇兵巨星 (23-30)
   {
-    id: "23", name: "道格·里弗斯", sub: "逆转魔咒", rarity: "sr", salary: "250万", jersey: "DOC",
+    id: "23", name: "道格·里弗斯", sub: "逆转魔咒", rarity: "ssr", salary: "350万", jersey: "DOC",
     faction: "名帅奇兵", dur: "即时生效", timing: "🔥 对方赛点且落后≥2", timingClass: "timing-clutch",
     img: "card_art/card_23.jpg", pos: "center center",
     effect: `致敬“3-1 领先被翻盘”！给领先的对手套上魔咒：直接将<span class="hl-blue">对方比分 -1</span>，同时<span class="hl-red">己方比分 +1</span>，瞬间抹平 2 分分差重燃悬念！`,
@@ -223,7 +223,7 @@ const CARDS = [
     quote: "“尽管放心投，篮板球归我了！”"
   },
   {
-    id: "28", name: "姚明", sub: "移动长城", rarity: "r", salary: "100万", jersey: "#11",
+    id: "28", name: "姚明", sub: "移动长城", rarity: "r", salary: "150万", jersey: "#11",
     faction: "名帅奇兵", dur: "单回合", timing: "🏀 己方进攻发球前", timingClass: "timing-offense",
     img: "card_art/card_28.jpg", pos: "center center",
     effect: `指定己方 1 名球员化身“禁区大塔”：本回合他在<b>三秒区内接球后全程禁止起跳</b>（原地勾手、擦板、颠投），只要双脚不离地把球打进，<b>直接记 <span class="hl-red">2 分</span></b>！`,
