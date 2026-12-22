@@ -1,0 +1,16 @@
+# Local drafts and non-release artwork
+/乔丹卡面选样/
+/卡牌实战平衡*.md
+/portraits/card_*.jpg
+/portraits/manifest.json
+/style_preview.*
+
+# Editor, operating system, and local export files
+.DS_Store
+/.screenshots/
+/.trae-html-share-packages/
+/.trae/
+/.vscode/
+/.idea/
+/.env
+/.env.*
