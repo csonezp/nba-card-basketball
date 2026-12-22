@@ -115,6 +115,19 @@ body { position: relative; }
   .salary-val { font-size: .95rem; }
   .card-num { font-size: .76rem; }
   .starter-chip { font-size: .72rem; padding: 2px 7px; border-radius: 5px; }
+  .cards-page .card.ur-holo { padding: 5px; }
+  .ur-holo-inner { border-radius: 10px; }
+  .ur-ribbon { top: 15px; left: -34px; width: 118px; padding: 3px 0; font-size: .88rem; }
+  .ur-holo .sgs-vert-wrap { top: 68px; left: 10px; }
+  .ur-holo .sgs-top-right { top: 10px; right: 10px; gap: 5px; }
+  .ur-holo .salary-seal { padding: 4px 10px; border-width: 1.5px; }
+  .ur-holo .salary-val { font-size: 1rem; }
+  .ur-goat-pill { font-size: .72rem; padding: 2px 9px; }
+  .ur-wing-bar { gap: 6px; }
+  .ur-wing-bar svg { width: 32px; height: 15px; }
+  .ur-wing-title { font-size: .85rem; padding: 2px 11px; }
+  .ur-timing-pill { font-size: .73rem; padding: 2px 10px; }
+  .ur-holo .sgs-effect { font-size: .88rem; line-height: 1.46; }
   .sgs-skill-panel { padding: 24px 12px 10px; gap: 5px; }
   .sgs-skill-head { padding-top: 6px; gap: 6px; flex-wrap: wrap; }
   .sgs-skill-tag { font-size: .88rem; padding: 2px 9px; border-radius: 4px 10px 4px 10px; }

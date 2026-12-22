@@ -429,6 +429,113 @@
     letter-spacing: 0.3px;
   }
 
+  /* 唯一 UR 专属炫彩折射卡面（方案 C：球星卡七彩折光外框 + 45° 斜切 UR 角带 + 双翼神权横幅） */
+  .card.ur-holo {
+    border: none;
+    outline: none;
+    padding: 1.25mm;
+    background: linear-gradient(135deg, #fef08a 0%, #f97316 18%, #e11d48 38%, #a855f7 58%, #38bdf8 78%, #fef08a 100%);
+  }
+  .ur-holo-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 2.35mm;
+    position: relative;
+    overflow: hidden;
+    background: #0b0d14;
+  }
+  .ur-holo .card-inner-frame {
+    inset: 0.85mm;
+    border-radius: 1.75mm;
+    border-color: rgba(255, 255, 255, 0.52);
+  }
+  .ur-ribbon {
+    position: absolute;
+    top: 3.1mm;
+    left: -7.2mm;
+    width: 24mm;
+    transform: rotate(-42deg);
+    z-index: 7;
+    text-align: center;
+    background: linear-gradient(90deg, #dc2626 0%, #facc15 50%, #a855f7 100%);
+    border-top: 0.35pt solid #ffffff;
+    border-bottom: 0.35pt solid #ffffff;
+    padding: 0.55mm 0;
+    font-family: var(--font-num);
+    font-size: 7.4pt;
+    font-weight: 900;
+    letter-spacing: 0.9px;
+    color: #0b0a10;
+    line-height: 1.1;
+  }
+  .ur-holo .sgs-vert-wrap {
+    top: 13.8mm;
+    left: 1.6mm;
+    background: linear-gradient(180deg, rgba(16, 10, 28, 0.78) 0%, rgba(16, 10, 28, 0.55) 80%, rgba(16, 10, 28, 0) 100%);
+  }
+  .ur-holo .sgs-faction { color: #f0abfc; }
+  .ur-holo .sgs-top-right { top: 1.5mm; right: 1.5mm; gap: 0.8mm; }
+  .ur-holo .salary-seal {
+    padding: 0.55mm 1.7mm;
+    background: rgba(15, 10, 28, 0.85);
+    border: 0.4mm solid #facc15;
+  }
+  .ur-holo .salary-val { font-size: 8pt; color: #fef08a; }
+  .ur-holo .card-num { color: #e9d5ff; }
+  .ur-goat-pill {
+    background: linear-gradient(90deg, #f43f5e, #f59e0b, #a855f7);
+    color: #ffffff;
+    font-size: 5.3pt;
+    font-weight: 900;
+    padding: 0.35mm 1.4mm;
+    border-radius: 999px;
+    line-height: 1.15;
+  }
+  .ur-holo .sgs-skill-panel {
+    padding: 4.2mm 2mm 1.6mm;
+    gap: 0.75mm;
+    background: linear-gradient(
+      180deg,
+      rgba(12, 8, 22, 0) 0%,
+      rgba(12, 8, 22, 0.56) 16%,
+      rgba(12, 8, 22, 0.78) 48%,
+      rgba(8, 6, 16, 0.90) 100%
+    );
+  }
+  .ur-wing-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1mm;
+  }
+  .ur-wing-bar svg { width: 7.5mm; height: 3.4mm; flex-shrink: 0; display: block; }
+  .ur-wing-title {
+    background: linear-gradient(90deg, #fef08a, #f59e0b, #fb7185);
+    color: #160c02;
+    font-size: 6pt;
+    font-weight: 900;
+    padding: 0.32mm 1.6mm;
+    border-radius: 999px;
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+  .ur-timing-row {
+    display: flex;
+    justify-content: center;
+  }
+  .ur-timing-pill {
+    background: rgba(126, 34, 206, 0.52);
+    border: 0.28pt solid rgba(250, 204, 21, 0.7);
+    color: #fef9c3;
+    font-size: 5pt;
+    font-weight: 800;
+    padding: 0.22mm 1.5mm;
+    border-radius: 999px;
+    line-height: 1.15;
+  }
+  .ur-holo .sgs-effect { font-size: 6.35pt; line-height: 1.34; }
+  .ur-holo .sgs-limit.ur-mode { background: rgba(113, 63, 18, 0.52); }
+
   /* DIY 空白手写定制卡（沿用全画幅三国杀骨架） */
   .diy-bg {
     position: absolute;
@@ -582,6 +689,7 @@ const DIY_CARDS = [
 ];
 
 const RARITY_LABEL = { ur: "★ UR ★", ssr: "★★★ SSR", sr: "★★ SR", r: "★ R" };
+const UR_WING_SVG = `<svg viewBox="0 0 36 16" aria-hidden="true"><path d="M35 8 L10 3 L16 7 L4 8 L16 11 L11 14 L35 10 Z" fill="#fde047"/></svg>`;
 let backMode = "duplex";
 
 function renderCardHTML(c) {
@@ -590,6 +698,50 @@ function renderCardHTML(c) {
   const nameCls = c.name.length >= 7 ? "sgs-name long" : "sgs-name";
   const nameHTML = c.name.replace(/([A-Za-z]{2,})/g, '<span class="tcy">$1</span>');
   const timingClean = c.timing.replace(/^[^\p{L}\p{N}]+/u, "");
+
+  if (c.rarity === "ur") {
+    return `
+      <div class="card-slot" id="card-${c.id}" tabindex="-1" role="group" aria-label="#${c.id} ${c.name}">
+        <div class="card ur-holo">
+          <div class="ur-holo-inner">
+            <img class="card-art" src="${c.img}" alt="${c.name}" style="object-position:${c.pos || 'center center'};" />
+            <div class="card-inner-frame"></div>
+            <div class="ur-ribbon">★ UR ★</div>
+
+            <div class="sgs-vert-wrap">
+              <div class="${nameCls}">${nameHTML}</div>
+              <div class="sgs-faction">${c.faction}</div>
+            </div>
+
+            <div class="sgs-top-right">
+              <div class="salary-seal">
+                <span class="salary-val">${c.salary}</span>
+                <span class="card-num">#${c.id}</span>
+              </div>
+              <span class="ur-goat-pill">1 OF 1 · 唯一真神</span>
+            </div>
+
+            <div class="sgs-skill-panel">
+              <div class="ur-wing-bar">
+                ${UR_WING_SVG}
+                <span class="ur-wing-title">👑 ${c.sub}</span>
+                <span style="transform:scaleX(-1); display:inline-flex;">${UR_WING_SVG}</span>
+              </div>
+              <div class="ur-timing-row">
+                <span class="ur-timing-pill">${timingClean} · ${c.dur}</span>
+              </div>
+              <div class="sgs-effect">${c.effect}</div>
+              ${c.limit ? `<div class="sgs-limit ${c.limitStyle || ''}">${c.limit}</div>` : ''}
+              <div class="sgs-foot">
+                <span class="sgs-quote">${c.quote}</span>
+                <span class="sgs-jersey">${c.jersey}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
   return `
     <div class="card-slot" id="card-${c.id}" tabindex="-1" role="group" aria-label="#${c.id} ${c.name}">

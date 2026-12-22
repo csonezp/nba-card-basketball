@@ -36,9 +36,10 @@ const CARDS = [
   // 二、超级巨星 · 进攻核武 (05-14)
   {
     id: "05", name: "迈克尔·乔丹", sub: "篮球之神 · 至高神权", rarity: "ur", salary: "600万", jersey: "#23",
-    faction: "唯一真神", dur: "抢权单攻", timing: "👑 任意死球发动", timingClass: "timing-dead", starter: "goat",
+    faction: "唯一真神", dur: "抢权1v1连庄", timing: "👑 任意死球发动", timingClass: "timing-dead", starter: "goat",
     img: "card_art/card_05.jpg", pos: "center center",
-    effect: `直接<b>强抢/接管当前球权</b>（哪怕正值对方发球，退还对方刚亮的进攻卡），己方立刻进攻 1 回合，<b>打进直接记 <span class="hl-red">2 分</span></b>！<br>不可封印或交易；发动时解除己方负面状态，生效期间免疫一切防守限制卡。`,
+    effect: `直接<b>强抢当前球权</b>（退还对方刚亮进攻卡），清空球场强制 <b>15 秒 1v1 单挑</b>（己方选攻、对方选防，禁协防/禁传球），打进<b>记 <span class="hl-red">2 分</span> 且保留球权</b>（连庄常规 1 分）！<br>不可封印/交易；发动解负面，全程免疫防守限制卡。`,
+    limit: `对手违例协防直判 2 分；超时或投丢换球权。`, limitStyle: "ur-mode",
     quote: "“I'm back. 这场比赛，由神接管！”"
   },
   {
