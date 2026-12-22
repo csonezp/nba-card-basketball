@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NBA 趣味卡牌篮球 V3.3 球员资料表：查姓名、代表球队、位置、球衣号、选秀身价和技能。">
+<title>球员资料表 · NBA 趣味卡牌篮球</title>
+<style>
+  :root { color-scheme:light; --ink:#15283c; --muted:#4c6272; --accent:#09695b; --line:#ccd8dc; --tint:#edf5f2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 "PingFang SC","Microsoft YaHei",Arial,sans-serif; color:var(--ink); background:#f6f8f7; }
+  .wrap { max-width:1250px; padding:0 clamp(12px,3vw,40px) 32px; margin:auto; }
+  .nav { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
+  a { color:var(--accent); font-weight:650; }
+  .nav a { min-height:44px; display:inline-flex; align-items:center; text-decoration:none; }
+  .download { padding:0 14px; border:1px solid var(--accent); border-radius:6px; }
+  :is(a,input):focus-visible { outline:3px solid #2887c4; outline-offset:2px; }
+  header { padding:23px 0 13px; }
+  .kicker { margin:0; color:var(--accent); font:bold .8rem/1.5 Arial,sans-serif; letter-spacing:.13em; }
+  h1 { font-size:clamp(1.7rem,3.8vw,2.55rem); line-height:1.2; margin:4px 0 7px; }
+  .note { margin:0; color:var(--muted); }
+  .tools { display:flex; gap:8px 14px; flex-wrap:wrap; align-items:center; margin:8px 0 18px; }
+  .tools label { font-size:.9rem; font-weight:700; }
+  .tools input { width:min(100%,26rem); padding:9px 12px; min-height:44px; color:var(--ink); background:white; border:1px solid #8d9da3; border-radius:5px; font:inherit; }
+  .tools output { color:var(--muted); font-size:.9rem; }
+  section { margin:18px 0 24px; }
+  h2 { margin:0; font-size:1.18rem; padding:8px 10px; color:#0a5d51; border-top:3px solid var(--accent); background:var(--tint); }
+  table { border-collapse:collapse; table-layout:fixed; width:100%; background:#fff; font-variant-numeric:tabular-nums; }
+  col:nth-child(1) { width:5%; } col:nth-child(2) { width:20%; } col:nth-child(3) { width:16%; }
+  col:nth-child(4) { width:9%; } col:nth-child(5) { width:19%; } col:nth-child(6) { width:31%; }
+  th,td { text-align:left; padding:8px 9px; border-bottom:1px solid var(--line); vertical-align:middle; overflow-wrap:anywhere; }
+  thead th { color:var(--muted); font-size:.83rem; }
+  tbody th { font-weight:750; }
+  .sub { display:block; font-size:.83em; font-weight:450; line-height:1.4; color:var(--muted); }
+  .aka { color:var(--muted); font-size:.82em; font-weight:500; }
+  .number,.price { white-space:nowrap; }
+  .number { color:var(--muted); font:600 .85em/1.4 Arial,sans-serif; }
+  .price { font-weight:750; }
+  .brief { line-height:1.52; }
+  .print-only { display:none; }
+  @media screen {
+    .filtered { display:none !important; }
+    tbody tr:nth-child(even) { background:#f8faf9; }
+  }
+  @media screen and (max-width:760px) {
+    .wrap { padding-inline:12px; }
+    header { padding-top:17px; }
+    .tools { display:grid; grid-template-columns:1fr auto; }
+    .tools input { grid-row:2; grid-column:1/-1; width:100%; }
+    .tools output { grid-row:1; grid-column:2; }
+    .note { font-size:.94rem; }
+    table,tbody { display:block; }
+    colgroup { display:none; }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    tbody tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 12px; padding:12px 6px; border-bottom:1px solid var(--line); }
+    tbody :is(td,th) { display:block; border:0; padding:0; }
+    .number { grid-column:2; grid-row:1; text-align:right; align-self:start; }
+    .person { grid-column:1; grid-row:1; font-size:1.05rem; }
+    .identity { grid-column:1; grid-row:2; font-size:.9rem; }
+    .identity .sub { display:inline; font-size:inherit; }
+    .identity .sub::before { content:" · "; }
+    .price { grid-column:2; grid-row:2; text-align:right; }
+    .skill,.brief { grid-column:1/-1; }
+    .skill { margin-top:4px; font-size:.94rem; }
+    .skill .sub { display:inline; } .skill .sub::before { content:" · "; }
+    .brief { font-size:.95rem; }
+  }
+  @page { size:A4 landscape; margin:9mm 10mm; }
+  @media print {
+    * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    body { font-size:9pt; line-height:1.24; color:#122333; background:#fff; }
+    .wrap { padding:0; max-width:none; }
+    .nav,.tools,.empty { display:none; }
+    .print-only { display:block; }
+    header { padding:0 0 2mm; }
+    .kicker { font-size:7pt; } h1 { font-size:18pt; margin:1mm 0; }
+    .note { font-size:8pt; } .part + .part { break-before:page; }
+    .running { margin:0 0 2mm; font-size:9pt; font-weight:700; color:var(--muted); }
+    section { margin:0 0 2mm; }
+    h2 { font-size:10pt; padding:1.2mm 1.6mm; border-top-width:1pt; }
+    col:nth-child(2) { width:19%; } col:nth-child(3) { width:15%; }
+    col:nth-child(4) { width:8%; } col:nth-child(5) { width:18%; } col:nth-child(6) { width:35%; }
+    th,td { padding:.5mm 1.5mm; }
+    thead th { font-size:7.8pt; padding-block:.9mm; } tr { break-inside:avoid; }
+    .brief { line-height:1.3; } .sub { font-size:7.5pt; }
+    footer { border-top:.5pt solid var(--line); padding-top:1mm; margin-top:2mm; text-align:right; font-size:7.5pt; color:var(--muted); }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="nav" aria-label="页面导航"><a href="index.html">‹ 比赛首页</a><a class="download" href="player_list.pdf" download>下载资料表 PDF ↓</a></nav>
+  <header>
+    <p class="kicker">NBA 趣味卡牌篮球　/　V3.3</p>
+    <h1>球员资料表</h1>
+    <p class="note">球队取生涯代表队，号码按本套卡面；身价指趣味赛选秀预算。</p>
+  </header>
+  <div class="tools">
+    <label for="lookup">查找人物</label>
+    <input id="lookup" type="search" placeholder="姓名、英文名、简称或卡号" autocomplete="off">
+    <output id="count" for="lookup" aria-live="polite"></output>
+  </div>
+  <noscript>可直接<a href="player_list.pdf">打开完整球员资料表 PDF</a>。</noscript>
+  <p class="empty" id="empty" hidden>没有找到匹配的人物。试试球员姓氏、简称或两位卡号。</p>
+  <div id="roster"></div>
+</main>
+<script src="cards-data.js"></script>
+<script>
+// Club/role refer to the person depicted by this edition, not a current-season roster.
+// Each line: card ID, English name, representative team/organization, position/role, common alias, short skill reference.
+const players = [
+  ["05","Michael Jordan","芝加哥公牛","得分后卫","飞人","连攻两次，首攻命中记 2 分，次攻记 1 分；己方已到赛点只打首攻。发动时解负面，期间免疫防守限制。"],
+  ["06","Stephen Curry","金州勇士","控球后卫","","标准三分有两次机会；命中记 2 分并保留球权，下一攻正常计分。"],
+  ["07","Kobe Bryant","洛杉矶湖人","得分后卫","黑曼巴","清场单挑 15 秒，禁止传球与协防；命中记 2 分并保留球权。"],
+  ["08","Damian Lillard","波特兰开拓者","控球后卫","","己方得 2 或 3 分且打平或落后时，标准三分命中直接绝杀；投丢换权。"],
+  ["09","Tracy McGrady","休斯敦火箭","得分后卫 / 小前锋","麦迪","打平或落后可发动，连续打进最多 3 球，三分命中记 2 分；投丢或失误即结束。"],
+  ["10","LeBron James","克利夫兰骑士","小前锋","詹皇","本回合免吹走步；三秒区内打进记 1 分，再加罚 1 球，合计最多 2 分。"],
+  ["11","Kevin Durant","俄克拉荷马城雷霆","小前锋","KD","指定一人只能在三秒区外跳投，对手不能起跳封盖；命中或违例起跳干扰均记 2 分。"],
+  ["12","James Harden","休斯敦火箭","得分后卫","","防守方手部接触即罚 2 球，至少罚进 1 球得 1 分，两罚全中仍只得 1 分。"],
+  ["13","Klay Thompson","金州勇士","得分后卫","汤神","指定射手接球不能运球，直接跳投命中记 2 分。"],
+  ["14","Nikola Jokić","丹佛掘金","中锋","约老师","全队不能运球，至少传 3 次后打进记 2 分；洗球发球算第 1 传。"],
+  ["15","Cooper Flagg","达拉斯独行侠","前锋","","点名对方一人，本回合只能传球不能出手；若防下，己方下一攻打进记 2 分。"],
+  ["16","Shaquille O’Neal","洛杉矶湖人","中锋","大鲨鱼","退回对手刚亮的进攻卡，点名对方一人罚 1 球；罚进对方得 1 分，罚丢换权。"],
+  ["17","Ben Simmons","费城 76 人","控球后卫 / 前锋","","对方全队本回合只能在三秒区内出手，区外出手直接换权。"],
+  ["18","Kawhi Leonard","圣安东尼奥马刺","小前锋","小卡","发球后倒数 8 秒，对方须在结束前让球离手；超时换权。"],
+  ["19","J.R. Smith","克利夫兰骑士","得分后卫","JR","对方打进先不记分，重洗打确认球；再进才兑现原球奖励，失败则无分换权。"],
+  ["20","Victor Wembanyama","圣安东尼奥马刺","中锋","文班","对方连续 3 个进攻回合只能从三秒区外起跳出手；踩线起跳违例换权。"],
+  ["21","Russell Westbrook","俄克拉荷马城雷霆","控球后卫","威少","对方第一传必须给被点名者，他须在接球后 5 秒内自己出手，禁传球。"],
+  ["22","Draymond Green","金州勇士","大前锋","追梦","对方场上全员本回合不能出声，否则换权；不得脏话或肢体挑衅。"],
+  ["24","Jimmy Butler","迈阿密热火","小前锋","","任一方到赛点时，己方本回合在任意位置打进都记 2 分。"],
+  ["25","Manu Ginóbili","圣安东尼奥马刺","得分后卫","妖刀","己方本回合可多上 1 名替补；若无替补，则由对方自选 1 人暂时离场。"],
+  ["27","Dennis Rodman","芝加哥公牛","大前锋","大虫","己方首投不中直接获前场篮板，退到三分线重洗再攻一次；首投打进正常计分。"],
+  ["28","Yao Ming","休斯敦火箭","中锋","大姚","指定一人在三秒区内接球，双脚不离地打进记 2 分；起跳打进按普通 1 分。"],
+  ["29","Luka Dončić","达拉斯独行侠","控球后卫","","指定核心本人在三秒区外打进，或最后一传助攻队友打进，均记 2 分并保留球权。"],
+  ["30","Giannis Antetokounmpo","密尔沃基雄鹿","大前锋","字母哥","仅主防人可进三秒区防守指定攻手；攻手区内打进记 2 分并保留球权，违例协防判 2 分。"]
+];
+const staff = [
+  ["01","Adam Silver","NBA 联盟","联盟总裁","","己方直接加 1 分，不耗进攻球权；4:4 或己方已到赛点时禁用。"],
+  ["02","Joey Crawford","NBA 联盟","裁判","","点名对方一人本局离场换替补；无替补则留场，可传可防，不能投篮得分。"],
+  ["03","Scott Foster","NBA 联盟","裁判","","对方率先到赛点时，目标分提高 2 分，本局每队用卡上限放宽到 3 张。"],
+  ["04","Danny Ainge","波士顿凯尔特人","管理层","","从对方剩余手牌中盲抽 1 张，用己方另 1 张交换；对方须有至少 2 张，乔丹不可交易。"],
+  ["23","Doc Rivers","波士顿凯尔特人","主教练","里弗斯","对方到赛点且己方落后至少 2 分时，对方扣 1 分、己方加 1 分。"],
+  ["26","Gregg Popovich","圣安东尼奥马刺","主教练","波波","叫 30 秒暂停查看对方手牌，封印 1 张至本局结束；不能封印乔丹。"]
+];
+
+const deck = new Map(CARDS.map(card => [card.id, card]));
+const root = document.getElementById("roster");
+const headings = ["卡号","姓名","代表队 / 身份","身价 / 级别","技能 / 发动时机","效果速记"];
+const clean = value => value.normalize("NFKD").toLowerCase().replace(/[\p{M}\s.·’'#-]/gu,"");
+const lookupRows = [];
+function add(parent, tag, text, className) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (className) el.className = className;
+  parent.append(el);
+  return el;
+}
+function addGroup(page, title, entries, isStaff = false) {
+  const group = add(page, "section");
+  const heading = add(group, "h2", title);
+  heading.id = `group-${entries[0][0]}`;
+  const table = add(group, "table"); table.setAttribute("aria-labelledby", heading.id);
+  const cols = add(table, "colgroup"); headings.forEach(() => add(cols, "col"));
+  const head = table.createTHead().insertRow();
+  headings.forEach(text => { add(head,"th",text).scope="col"; });
+  const body = table.createTBody();
+  for (const [id, en, club, role, alias, brief] of entries) {
+    const c = deck.get(id), row = body.insertRow();
+    add(row,"td",`#${id}`,"number");
+    const name = add(row,"th",c.name,"person"); name.scope="row";
+    if (alias && !c.name.includes(alias)) add(name,"span",`（${alias}）`,"aka");
+    add(name,"span",en,"sub");
+    const identity=add(row,"td",club,"identity");
+    const number=c.jersey.startsWith("#") ? ` · ${isStaff ? "执裁 " : ""}${c.jersey.slice(1)} 号` : "";
+    add(identity,"span",role+number,"sub");
+    const price=add(row,"td",c.salary,"price"); add(price,"span",c.rarity.toUpperCase(),"sub");
+    const skill=add(row,"td",c.sub,"skill");
+    add(skill,"span",c.timing.replace(/^[^\p{L}\p{N}]+/u,""),"sub");
+    add(row,"td",brief,"brief");
+    lookupRows.push({row, key:clean([id,c.name,en,alias,club,role,c.sub].join(" "))});
+  }
+}
+const first = add(root,"div","","part");
+addGroup(first,"球员",players.slice(0,15));
+add(first,"footer","球员资料表　·　V3.3　　1 / 2","print-only");
+const next = add(root,"div","","part");
+add(next,"p","NBA 趣味卡牌篮球　/　球员资料表　·　V3.3","print-only running");
+addGroup(next,"球员（续）",players.slice(15));
+addGroup(next,"场外人物 · 按卡牌中的身份列出",staff,true);
+add(next,"footer","球员资料表　·　V3.3　　2 / 2","print-only");
+
+const search=document.getElementById("lookup"), count=document.getElementById("count");
+function filter() {
+  const query=clean(search.value);
+  let matches=0;
+  for (const {row,key} of lookupRows) {
+    const match=key.includes(query); row.classList.toggle("filtered",!match); if (match) matches++;
+  }
+  for (const section of root.querySelectorAll("section")) {
+    section.classList.toggle("filtered",!section.querySelector("tbody tr:not(.filtered)"));
+  }
+  count.textContent=query ? `找到 ${matches} 人` : `${players.length} 名球员 · ${staff.length} 位场外人物`;
+  document.getElementById("empty").hidden=matches!==0;
+}
+search.addEventListener("input",filter);
+filter();
+</script>
+</body>
+</html>

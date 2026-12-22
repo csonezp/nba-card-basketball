@@ -9,7 +9,7 @@ if [[ ! -x "$CHROME" ]]; then
   exit 1
 fi
 
-for name in cards_printable rules_quick rules_detailed; do
+for name in cards_printable rules_quick rules_detailed player_list; do
   echo "正在导出 ${name}.pdf ..."
   "$CHROME" \
     --headless=new \

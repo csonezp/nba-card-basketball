@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="线下半场趣味篮球赛 V3.3：在线查看 30 张道具卡、选秀海报和裁判手册，下载 A4 正式打印套件。">
+<meta name="description" content="线下半场趣味篮球赛 V3.3：在线查看球员资料表、30 张道具卡、选秀海报和裁判手册，下载独立 PDF。">
 <title>NBA 趣味卡牌篮球（4队1000万选秀版 V3.3）· 完整打印套件导航</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,6 +34,7 @@
     gap: 20px;
     margin-bottom: 26px;
   }
+  @media (min-width: 620px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .card {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -97,6 +98,17 @@
         <div class="actions">
           <a class="btn primary" href="cards_printable.html">浏览卡牌</a>
           <a class="btn secondary" href="cards_printable.pdf" download>下载双面 PDF</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">📋</div>
+        <h2>球员资料表</h2>
+        <div class="meta">24 名球员 · 另附 6 位场外人物</div>
+        <p>按姓名、简称或卡号查代表球队、场上位置、身价和技能。纯文字表格，适合放在选秀桌上对照。</p>
+        <div class="actions">
+          <a class="btn primary" href="player_list.html">查看球员列表</a>
+          <a class="btn secondary" href="player_list.pdf" download>下载资料表 PDF</a>
         </div>
       </div>
 
