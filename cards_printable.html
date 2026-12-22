@@ -450,7 +450,6 @@
     text-align: center;
     line-height: 1.15;
   }
-  .back-sub { position: relative; z-index: 2; font-size: 6.4pt; font-weight: 700; letter-spacing: 1.2px; color: rgba(255, 255, 255, 0.78); margin-top: 1.4mm; }
   .back-corner { position: absolute; font-family: var(--font-num); font-size: 6.4pt; font-weight: 800; color: rgba(245, 208, 97, 0.65); }
   .back-corner.tl { top: 2mm; left: 2.5mm; }
   .back-corner.br { bottom: 2mm; right: 2.5mm; transform: rotate(180deg); }
@@ -467,7 +466,7 @@
 <body class="cards-page show-cut-guides">
 
 <nav class="mobile-only mobile-nav" aria-label="页面导航">
-  <a href="index.html">‹ 比赛首页</a><a href="cards_printable.pdf" download>下载卡牌 PDF ↓</a>
+  <a href="index.html">‹ 比赛首页</a><a href="cards_printable.pdf" download>下载双面 PDF ↓</a>
 </nav>
 <header class="mobile-only cards-intro">
   <p>V3.3 · 4 队选秀</p>
@@ -483,9 +482,9 @@
   <div class="toolbar-top">
     <h1>🏀 NBA 趣味卡牌篮球（V3.3 纯1分版） <span class="badge">30张孤品（1 UR + 7 SSR + 13 SR + 9 R）+ 6张 DIY 卡</span></h1>
     <div class="toolbar-actions">
-      <button class="btn active" id="btnModeSingle" onclick="setBackMode('tail')">卡面 + 1页卡背 (5页)</button>
+      <button class="btn active" id="btnModeDuplex" onclick="setBackMode('duplex')">双面打印（8 页 / 4 张纸）</button>
       <button class="btn" id="btnModeFrontOnly" onclick="setBackMode('none')">仅打印卡面 (4页)</button>
-      <button class="btn" id="btnModeDuplex" onclick="setBackMode('duplex')">双面交替打印 (8页)</button>
+      <button class="btn" id="btnModeSingle" onclick="setBackMode('tail')">卡面 + 1页卡背 (5页)</button>
       <button class="btn active" id="btnCut" onclick="toggleCutGuides()">裁切线: 开</button>
       <button class="btn" id="btnStarter" onclick="toggleStarterHighlight()">标出备选标准6卡</button>
       <button class="btn primary" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
@@ -493,7 +492,7 @@
   </div>
   <div class="toolbar-tip">
     <span>🏆 主赛制：<strong>4 队循环（常规进球均记1分，5分胜）· 每队 1000万 猜拳蛇形选秀 · 30张孤品（总池 6850万）· 零反制畅快开打</strong>。</span>
-    <span>⚙️ 打印设置：A4 纵向 · 边距无 · 缩放 100% · 勾选 <strong>背景图形</strong>（62×86mm 适配 66×91mm 标准卡套）。</span>
+    <span>🖨️ 双面打印：选全部 8 页，<strong>A4 纵向 · 每面 1 页 · 长边翻转 · 实际大小 100%</strong>。从网页打印时边距设为无，并勾选背景图形。</span>
   </div>
 </div>
 
@@ -764,7 +763,7 @@ const DIY_CARDS = [
 ];
 
 const RARITY_LABEL = { ur: "👑 UR", ssr: "★★★ SSR", sr: "★★ SR", r: "★ R" };
-let backMode = "tail";
+let backMode = "duplex";
 
 function renderCardHTML(c) {
   const starterClass = c.starter === "std" ? "is-starter" : "";
@@ -872,7 +871,6 @@ function renderBackCardHTML() {
           <span class="back-corner br">4V4</span>
           <div class="back-emblem">${BALL_SVG}</div>
           <div class="back-title">NBA CARD<br>LEAGUE</div>
-          <div class="back-sub">4队 1000万 选秀版</div>
         </div>
       </div>
     </div>

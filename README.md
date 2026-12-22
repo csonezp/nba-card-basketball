@@ -6,11 +6,11 @@
 
 | 比赛材料 | 在线浏览 | 打印文件 |
 | --- | --- | --- |
-| 比赛道具卡：30 张正式卡、6 张 DIY 卡、统一卡背 | [浏览卡牌](https://csonezp.github.io/nba-card-basketball/cards_printable.html) | [5 页 PDF](cards_printable.pdf) |
+| 比赛道具卡：30 张正式卡、6 张 DIY 卡、统一卡背 | [浏览卡牌](https://csonezp.github.io/nba-card-basketball/cards_printable.html) | [双面 PDF（8 页 / 4 张纸）](cards_printable.pdf) |
 | 选秀海报：规则速览、全卡池身价 | [查看海报](https://csonezp.github.io/nba-card-basketball/rules_quick.html) | [1 页 PDF](rules_quick.pdf) |
 | 裁判手册：赛制、赛点与冲突判例、逐卡说明 | [阅读手册](https://csonezp.github.io/nba-card-basketball/rules_detailed.html) | [4 页 PDF](rules_detailed.pdf) |
 
-四队开赛建议打印卡牌 1 套、海报 4 份、手册 1 份。使用 A4 纵向、100% 实际大小；单卡为 62 × 86 mm。
+四队开赛建议打印卡牌 1 套、海报 4 份、手册 1 份。卡牌 PDF 已按卡面、卡背交替排好：选全部 8 页、A4 纵向、每面 1 页、双面长边翻转、实际大小 100%。共用 4 张纸，沿正面裁切，每张卡为 62 × 86 mm。
 
 ## 目录与维护
 
