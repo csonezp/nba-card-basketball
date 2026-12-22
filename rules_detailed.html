@@ -172,8 +172,13 @@
     .page { box-shadow: none; margin: 0; }
   }
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
-<body>
+<body class="manual-page">
+
+<nav class="mobile-only mobile-nav" aria-label="页面导航">
+  <a href="index.html">‹ 比赛首页</a><a href="rules_detailed.pdf" download>下载手册 PDF ↓</a>
+</nav>
 
 <div class="toolbar">
   <div class="toolbar-info">
@@ -195,6 +200,9 @@
       <div>全套：1 UR · 7 SSR · 13 SR · 9 R</div>
     </div>
   </header>
+  <nav class="mobile-only section-links" aria-label="手册速查">
+    <a href="#cases">冲突判例</a><a href="#match-point">赛点判罚</a><a href="#cards-ref">逐卡说明</a><a href="#checklist">赛前清单</a>
+  </nav>
 
   <h2 class="chap"><span class="chap-tag">第一章</span> 基础赛制与 4 队循环规范</h2>
   <p class="lead">本规则集专为业余 <b>4 支球队半场 4v4（少数场次 3v3）“输的下场”循环赛</b>设计，已针对业余低命中率特点精校平衡，并取消反制卡，保证节奏流畅、零扯皮。</p>
@@ -306,7 +314,7 @@
   </div>
   <p class="lead" style="margin-bottom:1.1mm; font-size:7.35pt;"><b>频率铁律</b>：全套 30 张卡用完即永久作废；为防一局梭哈全牌，<b>每队每局最多使用 2 张卡牌</b>（若该局触发【#03 福斯特】延至 7 分制，上限放宽至 3 张），同一回合攻防双方各最多出 1 张卡。</p>
 
-  <h3 class="sub" style="margin:1.3mm 0 0.7mm;">3. 典型卡牌冲突与 UR 特权裁定表</h3>
+  <h3 id="cases" class="sub" style="margin:1.3mm 0 0.7mm;">3. 典型卡牌冲突与 UR 特权裁定表</h3>
   <p class="lead"><b>底线：必须留有合法出手。</b>同一队不得用后出的限制牌或点名，让对手没有任何合法出手。可改点合法对象，否则退牌、不占次数；已生效的牌照常。例：文班禁区内期间不得再出西蒙斯禁区外；威少不能点名被禁投的“幽灵”强制出手。</p>
   <table class="std" style="margin:0.7mm 0 1.4mm; font-size:7.05pt;">
     <thead>
@@ -349,8 +357,8 @@
 
   <h2 class="chap" style="margin-top:1.3mm; margin-bottom:1.2mm;"><span class="chap-tag">第四章</span> 赛点保护与 4v4 / 3v3 专项边界条款</h2>
 
-  <h3 class="sub" style="margin:1mm 0 0.7mm;">1. 关键比分可用性矩阵（以 5 分制为例）</h3>
-  <table class="std" style="margin:0.7mm 0 1.5mm; font-size:7pt;">
+  <h3 id="match-point" class="sub" style="margin:1mm 0 0.7mm;">1. 关键比分可用性矩阵（以 5 分制为例）</h3>
+  <table class="std score-matrix" style="margin:0.7mm 0 1.5mm; font-size:7pt;">
     <thead>
       <tr>
         <th style="width:24%; padding:1.1mm 1.8mm;">代表卡牌</th>
@@ -435,7 +443,7 @@
     <span>第五章 · 30张卡牌全图鉴与裁判执裁速查（#01–#17）</span>
   </div>
 
-  <h2 class="chap" style="margin-top:0;"><span class="chap-tag">第五章</span> 30 张卡牌全图鉴与裁判执裁要点（上）</h2>
+  <h2 id="cards-ref" class="chap" style="margin-top:0;"><span class="chap-tag">第五章</span> 30 张卡牌全图鉴与裁判执裁要点（上）</h2>
   <p class="lead">按编号 #01–#17 列出精确薪资与裁判执行口令；标有 <b>★标准6卡</b> / <b>◆进阶8卡</b> 的卡牌亦可用于备选模式 C 镜像对战。</p>
 
   <table class="cards-ref">
@@ -691,7 +699,7 @@
     </tbody>
   </table>
 
-  <h2 class="chap" style="margin-top:2.4mm;"><span class="chap-tag">第六章</span> 4 队猜拳选秀现场清单 & MC 气氛话术</h2>
+  <h2 id="checklist" class="chap" style="margin-top:2.4mm;"><span class="chap-tag">第六章</span> 4 队猜拳选秀现场清单 & MC 气氛话术</h2>
   <div class="checklist">
     <div class="chk-card">
       <h4>📦 赛前物料与选秀执行清单（Checklist）</h4>
@@ -717,5 +725,23 @@
   </footer>
 </section>
 
+<script>
+  // Narrow-screen rows carry their own column headings; keep the print table as the source of truth.
+  for (const table of document.querySelectorAll("table.std")) {
+    const headers = Array.from(table.tHead.rows[0].cells, cell => cell.textContent.trim());
+    if (headers.length > 2) {
+      for (const row of table.tBodies[0].rows) {
+        for (const cell of Array.from(row.cells).slice(1)) {
+          const label = document.createElement("span");
+          label.className = "mobile-only field-label";
+          label.setAttribute("aria-hidden", "true");
+          label.textContent = headers[cell.cellIndex];
+          cell.prepend(label);
+        }
+      }
+    }
+    table.classList.add("labeled-rows");
+  }
+</script>
 </body>
 </html>

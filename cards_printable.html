@@ -462,8 +462,22 @@
     .sheet { margin: 0; box-shadow: none; border: none; }
   }
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
-<body class="show-cut-guides">
+<body class="cards-page show-cut-guides">
+
+<nav class="mobile-only mobile-nav" aria-label="页面导航">
+  <a href="index.html">‹ 比赛首页</a><a href="cards_printable.pdf" download>下载卡牌 PDF ↓</a>
+</nav>
+<header class="mobile-only cards-intro">
+  <p>V3.3 · 4 队选秀</p>
+  <h1>比赛道具卡</h1>
+  <p>30 张正式卡 <span aria-hidden="true">/</span> 每队预算 1000 万</p>
+</header>
+<div class="mobile-only card-jump">
+  <label for="cardJump">快速找卡</label>
+  <select id="cardJump"><option value="">选择球员或卡号</option></select>
+</div>
 
 <div class="toolbar">
   <div class="toolbar-top">
@@ -483,7 +497,7 @@
   </div>
 </div>
 
-<div id="sheetsContainer"></div>
+<main id="sheetsContainer" aria-label="卡牌列表"></main>
 
 <script>
 const BALL_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.8 3.6 3.8 9.2 0 12.8M18.4 5.6c-3.8 3.6-3.8 9.2 0 12.8"/></svg>`;
@@ -761,7 +775,7 @@ function renderCardHTML(c) {
   const nameCls = c.name.length >= 7 ? "player-name long" : "player-name";
 
   return `
-    <div class="card-slot">
+    <div class="card-slot" id="card-${c.id}" tabindex="-1" role="group" aria-label="#${c.id} ${c.name}">
       <div class="card ${c.rarity} ${starterClass}">
         <div class="card-top">
           <span class="rarity-pill">${RARITY_LABEL[c.rarity]}</span>
@@ -805,7 +819,7 @@ function renderCardHTML(c) {
 
 function renderDiyCardHTML(d) {
   return `
-    <div class="card-slot">
+    <div class="card-slot print-diy">
       <div class="card ${d.rarity}">
         <div class="card-top">
           <span class="rarity-pill">${RARITY_LABEL[d.rarity]}</span>
@@ -869,7 +883,7 @@ function renderBackSheetHTML(label, pageIdx, totalPages) {
   let cards = "";
   for (let i = 0; i < 9; i++) cards += renderBackCardHTML();
   return `
-    <section class="sheet">
+    <section class="sheet back-sheet">
       <div class="sheet-header">
         <span class="left">🏀 NBA 趣味卡牌篮球（V3.3 纯1分版）· ${label}</span>
         <span class="right">62×86mm · 第 ${pageIdx} / ${totalPages} 页</span>
@@ -949,6 +963,17 @@ function toggleStarterHighlight() {
 }
 
 renderAll();
+const cardJump = document.getElementById("cardJump");
+for (const c of CARDS) {
+  cardJump.add(new Option(`#${c.id} ${c.name} · ${c.salary}`, c.id));
+}
+cardJump.addEventListener("change", () => {
+  const card = document.getElementById(`card-${cardJump.value}`);
+  if (!card) return;
+  card.focus({ preventScroll: true });
+  card.scrollIntoView({ block: "start" });
+  cardJump.selectedIndex = 0;
+});
 </script>
 </body>
 </html>

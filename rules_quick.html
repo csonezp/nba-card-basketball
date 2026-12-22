@@ -175,8 +175,13 @@
     .page { box-shadow: none; margin: 0; }
   }
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
-<body>
+<body class="quick-page">
+
+<nav class="mobile-only mobile-nav" aria-label="页面导航">
+  <a href="index.html">‹ 比赛首页</a><a href="rules_quick.pdf" download>下载海报 PDF ↓</a>
+</nav>
 
 <div class="toolbar">
   <div class="toolbar-info">
@@ -196,6 +201,9 @@
       <span class="pill-ghost">30张孤品（总池6850万）· 1 UR / 7 SSR / 13 SR / 9 R</span>
     </div>
   </header>
+  <nav class="mobile-only section-links" aria-label="海报速查">
+    <a href="#draft">怎么选秀</a><a href="#play">怎么出牌</a><a href="#prices">查卡牌身价</a>
+  </nav>
 
   <section>
     <div class="sec-title">
@@ -222,7 +230,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="draft">
     <div class="sec-title">
       <span class="sec-num">2</span> 赛前选牌模式（主推 1000万 猜拳选秀 · 保留 2 套备选）
       <span class="sec-note">全套共 30 张孤品，每张全场仅限使用 1 次！</span>
@@ -263,7 +271,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="play">
     <div class="sec-title">
       <span class="sec-num">3</span> 场上怎么出牌？（三步极速流程 · 无反制不扯皮！）
       <span class="sec-note">铁则：活球对抗中严禁喊停出牌！</span>
@@ -315,7 +323,7 @@
     </div>
   </section>
 
-  <section style="display:flex; flex-direction:column; flex:1;">
+  <section id="prices" style="display:flex; flex-direction:column; flex:1;">
     <div class="sec-title">
       <span class="sec-num">5</span> 30 张全卡池身价速查表（猜拳挑卡时直接对照看！）
       <span class="sec-note">总池 6850万 · 4队共分 4000万</span>

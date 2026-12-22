@@ -15,6 +15,7 @@
 ## 目录与维护
 
 - `index.html` 是展示首页。三份材料分别由 `cards_printable`、`rules_quick`、`rules_detailed` 的同名 HTML 和 PDF 组成。
+- `mobile.css` 负责窄屏阅读：卡牌按球员跳转，海报和手册可直达身价表与判例；打印仍使用各页面的 A4 排版。
 - `portraits/` 存放正式卡面引用的球员与人物肖像，离线打开也能显示。
 - `export_pdf.sh` 在 macOS 上调用 Google Chrome 重新导出三份正式 PDF。
 
