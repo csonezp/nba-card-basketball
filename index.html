@@ -63,6 +63,16 @@
   a.btn.primary { background: linear-gradient(135deg, #c8102e, #e11d48); color: #fff; }
   a.btn.secondary { background: rgba(255, 255, 255, 0.12); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.2); }
   a.btn:hover { filter: brightness(1.1); }
+  .edition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .edition-option { border: 1px solid #64748b; border-radius: 10px; overflow: hidden; background: #202c42; }
+  .edition-option.anime { border-color: #a88748; background: #322b26; }
+  .edition-link { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 12px 10px; min-height: 48px; color: white; text-decoration: none; font-weight: 800; }
+  .edition-link span { color: #b9c8df; }
+  .anime .edition-link span { color: #f5cf86; }
+  .edition-download { display: block; padding: 8px 10px; font-size: 12px; color: #d6deeb; border-top: 1px solid #ffffff26; text-underline-offset: 3px; }
+  .edition-option a:hover { background: #ffffff12; }
+  .edition-option a:focus-visible { outline-offset: -3px; }
+  @media (max-width: 600px) { .edition-download { padding-block: 12px; } }
   a:focus-visible { outline: 3px solid #fde047; outline-offset: 3px; }
   @media (max-width: 420px) {
     body { padding: 24px 12px; }
@@ -101,11 +111,17 @@
         <div class="icon">🃏</div>
         <h2>比赛道具卡</h2>
         <div class="meta">A4 每页 9 张 · 62×86mm · 1 UR / 8 SSR / 12 SR / 9 R</div>
-        <p>30 张球星、名帅和裁判卡，卡池合计 7100 万。另附 6 张可手写的 DIY 卡和统一卡背。</p>
-        <div class="actions">
-          <a class="btn primary" href="cards_printable.html">浏览卡牌</a>
-          <a class="btn secondary" href="cards_printable.pdf" download>下载双面 PDF</a>
-        </div>
+        <p>两版共用同一套规则和 30 张正式卡，另附 6 张 DIY 手写卡和统一卡背。选你喜欢的画风浏览或打印。</p>
+        <nav class="edition-grid" aria-label="球员卡牌版本">
+          <div class="edition-option">
+            <a class="edition-link" href="cards_printable.html">真人版 <span aria-hidden="true">→</span></a>
+            <a class="edition-download" href="cards_printable.pdf" download aria-label="下载真人版双面 PDF">下载双面 PDF</a>
+          </div>
+          <div class="edition-option anime">
+            <a class="edition-link" href="cards_anime.html">动漫版 <span aria-hidden="true">→</span></a>
+            <a class="edition-download" href="cards_anime.pdf" download aria-label="下载动漫版双面 PDF">下载双面 PDF</a>
+          </div>
+        </nav>
       </div>
 
       <div class="card">
